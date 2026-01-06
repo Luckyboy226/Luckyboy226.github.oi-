@@ -1,0 +1,264 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --rouge: #CE1126;
+    --vert: #009E49;
+    --jaune: #ffa703;
+    --noir: #111;
+    --blanc: #fff;
+}
+
+/* BODY + CARTE DU BURKINA */
+body.light-mode {
+    background: linear-gradient(to bottom, var(--rouge), var(--vert));
+    color: var(--blanc);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+body.dark-mode {
+    background: #111;
+    color: var(--jaune);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 600px;
+    height: 600px;
+    background: url("burkina-map.png") no-repeat center;
+    background-size: contain;
+    opacity: 0.15;
+    transform: translate(-50%, -50%);
+    animation: mapRotate 30s linear infinite;
+    z-index: -1;
+}
+
+/* HEADER */
+.header {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    background: rgba(0,0,0,0.5);
+    gap: 15px;
+}
+
+.logo {
+    color: var(--jaune);
+    animation: glow 3s infinite;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.nav a, .mode-toggle {
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--blanc);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.nav a:hover, .mode-toggle:hover {
+    background: var(--jaune);
+    color: var(--noir);
+}
+
+/* HERO */
+.hero {
+    padding: 100px 20px;
+    max-width: 900px;
+    animation: heroFloat 6s ease-in-out infinite;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    color: var(--jaune);
+}
+
+/* SECTIONS */
+.section {
+    padding: 80px 10%;
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.section-dark {
+    background: rgba(0,0,0,0.4);
+    border-radius: 15px;
+}
+
+/* CARTES / BOX */
+.card, .video-card, .lyrics-box, .contact-box {
+    max-width: 600px;
+    width: 100%;
+    margin: 30px auto;
+    padding: 25px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover, .video-card:hover, .lyrics-box:hover, .contact-box:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(252,209,22,0.5);
+}
+
+/* PUNCHLINES */
+.punchline-box {
+    max-width: 500px;
+    width: 100%;
+    height: 80px;
+    margin: 20px auto;
+    border: 2px dashed var(--jaune);
+    border-radius: 12px;
+    animation: pulse 4s infinite;
+}
+
+/* COMMENTAIRES */
+.comment-form {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.comment-form input, .comment-form select, .comment-form textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.comment-form input:focus,
+.comment-form select:focus,
+.comment-form textarea:focus {
+    outline: none;
+    box-shadow: 0 0 10px var(--jaune);
+}
+
+.comment-form button {
+    background: var(--jaune);
+    color: var(--noir);
+    padding: 12px 25px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.comment-form button:hover {
+    background: var(--blanc);
+    color: var(--noir);
+}
+
+/* PAIEMENTS */
+.paiements {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+    gap: 20px;
+    justify-items: center;
+    width: 100%;
+    max-width: 900px;
+}
+
+.pay {
+    background: var(--jaune);
+    color: var(--noir);
+    padding: 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+}
+
+.pay:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(252,209,22,0.8);
+}
+
+/* CONTACT */
+.contact-link {
+    color: var(--jaune);
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+.contact-link:hover {
+    color: var(--blanc);
+    text-shadow: 0 0 10px var(--jaune);
+}
+
+/* FOOTER */
+.footer {
+    background: #000;
+    padding: 40px;
+    margin-top: 60px;
+    border-top: 2px solid var(--jaune);
+    width: 100%;
+    text-align: center;
+}
+
+/* ANIMATIONS */
+.floating { animation: float 6s ease-in-out infinite; }
+.floating-slow { animation: float 10s ease-in-out infinite; }
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes glow {
+    0% { text-shadow: 0 0 5px var(--jaune); }
+    50% { text-shadow: 0 0 20px var(--jaune); }
+    100% { text-shadow: 0 0 5px var(--jaune); }
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
+
+@keyframes heroFloat {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes mapRotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
